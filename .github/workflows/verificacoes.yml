@@ -1,0 +1,42 @@
+name: Verificações
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    name: ESLint e Prettier
+    runs-on: ubuntu-latest
+    env:
+      # Não instala os hooks do Husky no CI.
+      HUSKY: 0
+    steps:
+      - name: Baixa o código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Configura o Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instala as dependências
+        id: instalar
+        run: npm ci
+
+      - name: Verifica o código com ESLint
+        run: npm run lint
+
+      - name: Verifica a formatação com Prettier
+        # Roda mesmo se o ESLint falhar, para mostrar os dois resultados.
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
+        run: npm run format:check
