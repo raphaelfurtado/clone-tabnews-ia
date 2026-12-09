@@ -28,3 +28,6 @@ Página única "Em construção" do clone do TabNews, com o total de conteúdos 
 
 - `npm run dev`: servidor de desenvolvimento.
 - `npm run build`: build de produção.
+- `npm run lint`: verificação do código com ESLint.
+- `npm run format`: formatação do código com Prettier.
+- `npm run format:check`: verificação da formatação sem alterar arquivos.
